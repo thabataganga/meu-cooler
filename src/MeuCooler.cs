@@ -42,8 +42,9 @@ static class Firmware
     // Estado atual: 0 = auto, 1 = máximo, 2 = manual, 3 = turbo
     public static int CurrentMode()
     {
-        if (((Call("GetGamingMiscSetting", (uint)5) >> 8) & 0xFF) == 2) return 3;
         int cpu = (int)((Call("GetGamingFanBehavior", (uint)9) >> 8) & 3);
+        // Turbo só vale se o overclock e as ventoinhas no máximo continuarem ativos.
+        if (cpu == 2 && ((Call("GetGamingMiscSetting", (uint)5) >> 8) & 0xFF) == 2) return 3;
         return cpu == 2 ? 1 : cpu == 3 ? 2 : 0;
     }
 
@@ -504,6 +505,14 @@ class Window : Form
             history.Add(new[] { cpuTemp, gpuTemp });
             if (history.Count > 60) history.RemoveAt(0);
             tray.Text = "CPU " + cpuTemp + " °C · GPU " + gpuTemp + " °C";
+            // Outro programa (ex.: Quick Access) pode trocar o modo: mostra o que está valendo.
+            int real = Firmware.CurrentMode();
+            if (drag < 0 && real != mode)
+            {
+                if (mode == Turbo) Firmware.Overclock(false);
+                mode = real;
+                status = "O modo foi alterado por outro programa.";
+            }
             if (mode == Manual && Math.Max(cpuTemp, gpuTemp) >= HotTemp)
             {
                 SetMode(Max);

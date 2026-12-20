@@ -29,6 +29,8 @@ Apenas um notebook: **PH315-52, BIOS 1.12, Windows 11**, i7-9750H e GTX 1660 Ti,
 | Evento de firmware de botão turbo separado | No código, **não testado** (o notebook usado só tem a tecla dedicada) |
 | Abrir no boot | Implementado, **ainda não testado** |
 
+**CoolBoost:** é ligado pelo *Acer Quick Access*, não por este app. No notebook testado, o Máximo deu a mesma rotação com ele ligado ou desligado. Ligar o CoolBoost pode tirar as ventoinhas do modo escolhido; o app mostra o modo que ficou valendo.
+
 Em **Auto**, o firmware não informa a porcentagem, então o valor com `≈` é estimado pela rotação.
 
 Outros modelos Predator/Nitro podem usar a mesma interface com valores diferentes. **Não presuma que funciona.**
