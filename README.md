@@ -25,8 +25,9 @@ Apenas um notebook: **PH315-52, BIOS 1.12, Windows 11**, i7-9750H e GTX 1660 Ti,
 | Máximo, Turbo e volta para Auto | Funciona (cerca de 4000 a 6150 RPM) |
 | Manual | Funciona em valores altos. Com 40% a rotação ficou igual à do Auto (~4000 RPM) |
 | Overclock da GPU no turbo | O firmware recusa esse ajuste neste modelo |
-| Botão turbo do teclado | Implementado, **ainda não testado** |
-| Tecla de atalho e abrir no boot | Implementados, **ainda não testados** |
+| Tecla dedicada como atalho para abrir o app | Funciona (configurada em "Tecla de atalho") |
+| Botão turbo (evento de firmware) | Implementado, **ainda não confirmado** |
+| Abrir no boot | Implementado, **ainda não testado** |
 
 Em **Auto**, o firmware não informa a porcentagem, então o valor com `≈` é estimado pela rotação.
 
